@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>September Sun – Poured With Heart, Made to Glow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #f9dede;
+    --pink-mid: #e8a5a5;
+    --pink-deep: #d4737a;
+    --pink-blush: #f2c5c5;
+    --cream: #f5efe0;
+    --cream-dark: #e8dfc5;
+    --gold: #b89a5a;
+    --gold-light: #d4b87a;
+    --olive: #6b7a5a;
+    --olive-dark: #4a5a3a;
+    --brown: #7a5a3a;
+    --white: #fffdf8;
+    --text-dark: #3a2a1a;
+    --text-mid: #6a5a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--pink-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--pink-blush);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text-dark); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .nav-logo span { display: block; font-size: .55rem; font-weight: 400; letter-spacing: .25em; color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--pink-deep); }
+  .nav-icons { display: flex; gap: 16px; font-size: 1.1rem; }
+  .nav-icons span { cursor: pointer; color: var(--text-mid); transition: color .2s; }
+  .nav-icons span:hover { color: var(--pink-deep); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 480px;
+    background: linear-gradient(135deg, #c87e7e 0%, #b06060 40%, #8a4a4a 100%);
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1602928298849-325cec8771f4?w=1400&q=80') center/cover no-repeat;
+    opacity: .55;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(180,80,80,.6) 0%, rgba(120,50,50,.25) 60%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 80px; }
+  .hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; line-height: 1.1;
+    color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,.3);
+    text-transform: uppercase; letter-spacing: .03em;
+  }
+  .hero-content h1 em { display: block; font-style: italic; font-weight: 400; font-size: 2rem; }
+  .hero-content p { color: rgba(255,255,255,.9); font-size: .85rem; letter-spacing: .12em; margin: 12px 0 24px; text-transform: uppercase; }
+  .btn-hero {
+    display: inline-block; background: var(--olive-dark); color: var(--white);
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+    padding: 12px 28px; border: none; cursor: pointer; transition: background .25s;
+  }
+  .btn-hero:hover { background: var(--olive); }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 10px 0; overflow: hidden; white-space: nowrap;
+  }
+  .marquee-inner { display: inline-flex; animation: marquee 18s linear infinite; }
+  .marquee-inner span {
+    font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--white); padding: 0 24px;
+  }
+  .marquee-inner span::after { content: '✦'; margin-left: 24px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 70px 40px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; letter-spacing: .18em; text-transform: uppercase;
+    text-align: center; color: var(--text-dark); margin-bottom: 40px;
+  }
+  .section-subtitle { text-align: center; color: var(--text-mid); font-size: .82rem; letter-spacing: .08em; margin-top: -28px; margin-bottom: 40px; }
+
+  /* ── COLLECTIONS ── */
+  .collections { background: var(--white); }
+  .collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+  .collection-card { text-align: center; cursor: pointer; }
+  .collection-card .img-wrap {
+    aspect-ratio: 1/1; overflow: hidden;
+    border: 3px solid var(--pink-blush);
+    position: relative;
+  }
+  .collection-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .collection-card:hover img { transform: scale(1.06); }
+  .collection-card h3 { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dark); margin: 12px 0 4px; }
+  .collection-card p { font-size: .72rem; color: var(--text-mid); line-height: 1.5; }
+  .collection-card a { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--olive-dark); text-decoration: none; border-bottom: 1px solid var(--olive-dark); }
+
+  /* ── ABOUT BAND ── */
+  .about-band {
+    background: var(--pink-blush);
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 960px; margin: 0 auto;
+    gap: 0; border-radius: 4px; overflow: hidden;
+  }
+  .about-band-img { position: relative; min-height: 380px; }
+  .about-band-img img { width: 100%; height: 100%; object-fit: cover; }
+  .bow {
+    position: absolute; top: 20px; right: 20px; font-size: 2.5rem;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.15));
+  }
+  .about-band-text { padding: 50px 44px; display: flex; flex-direction: column; justify-content: center; background: var(--pink-blush); }
+  .about-band-text h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .1em; line-height: 1.25; color: var(--text-dark); margin-bottom: 18px; }
+  .about-band-text p { font-size: .85rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 28px; }
+  .btn-olive {
+    display: inline-block; background: var(--olive-dark); color: var(--white);
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: 11px 22px; text-decoration: none; transition: background .25s; width: fit-content;
+  }
+  .btn-olive:hover { background: var(--olive); }
+
+  /* ── BEST SELLERS ── */
+  .best-sellers { background: var(--white); }
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 960px; margin: 0 auto; }
+  .product-card { text-align: center; cursor: pointer; }
+  .product-card .img-wrap { aspect-ratio: 1/1; overflow: hidden; background: var(--cream); margin-bottom: 10px; }
+  .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+  .product-card:hover img { transform: scale(1.05); }
+  .product-card h4 { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 4px; }
+  .product-card .price { font-size: .78rem; color: var(--gold); font-weight: 700; }
+
+  /* ── EVENTS ── */
+  .events-section {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .events-inner { display: grid; grid-template-columns: 1fr 1fr; max-width: 960px; width: 100%; }
+  .events-text { padding: 60px 50px; }
+  .events-text h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; text-transform: uppercase; letter-spacing: .06em; line-height: 1.25; margin-bottom: 16px; color: var(--text-dark); }
+  .events-text p { font-size: .84rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 28px; }
+  .events-img { position: relative; min-height: 380px; }
+  .events-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pattern-border {
+    position: absolute; inset: 16px;
+    border: 3px solid var(--gold-light);
+    pointer-events: none;
+    background: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(180,155,80,.07) 6px, rgba(180,155,80,.07) 12px);
+  }
+
+  /* ── POUR BAR ── */
+  .pour-bar {
+    background: repeating-linear-gradient(to bottom, var(--pink-mid) 0px, var(--pink-mid) 40px, #e09090 40px, #e09090 80px);
+    min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center; position: relative;
+  }
+  .pour-bar-icons { display: flex; gap: 60px; align-items: center; margin-bottom: 20px; }
+  .pour-bar-icons span { font-size: 2.2rem; opacity: .7; }
+  .pour-bar h2 {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: .9rem; color: var(--cream); letter-spacing: .22em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .pour-bar h1 {
+    font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 700;
+    color: var(--cream); text-transform: uppercase; letter-spacing: .06em;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.12);
+    margin-bottom: 24px;
+  }
+  .btn-cream {
+    display: inline-block; background: var(--olive-dark); color: var(--cream);
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: 11px 28px; text-decoration: none; transition: background .25s;
+  }
+  .btn-cream:hover { background: var(--olive); }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--olive-dark); padding: 60px 40px; }
+  .reviews .section-title { color: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 960px; margin: 0 auto; }
+  .review-card { text-align: center; }
+  .stars { color: var(--gold-light); font-size: 1rem; letter-spacing: 3px; margin-bottom: 8px; }
+  .review-name { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+  .review-text { font-size: .82rem; color: rgba(245,239,224,.85); line-height: 1.75; font-style: italic; }
+
+  /* ── VALUES BAND ── */
+  .values-band {
+    background: var(--gold);
+    padding: 10px 0; overflow: hidden; white-space: nowrap;
+  }
+  .values-inner { display: inline-flex; animation: marquee 22s linear infinite reverse; }
+  .values-inner span { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--white); padding: 0 20px; }
+  .values-inner span::after { content: '·'; margin-left: 20px; }
+
+  /* ── FIND US ── */
+  .find-us {
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .find-us-inner { display: grid; grid-template-columns: 1fr 1fr; max-width: 960px; width: 100%; }
+  .find-us-img { position: relative; min-height: 380px; }
+  .find-us-img img { width: 100%; height: 100%; object-fit: cover; }
+  .find-us-img .dot-border {
+    position: absolute; inset: 20px;
+    border: 2px dashed var(--gold-light);
+    pointer-events: none;
+  }
+  .find-us-text { padding: 60px 50px; }
+  .find-us-text h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .08em; line-height: 1.25; margin-bottom: 16px; }
+  .find-us-text p { font-size: .84rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 20px; }
+  .retailer-list { list-style: none; margin-bottom: 20px; }
+  .retailer-list li { font-size: .8rem; color: var(--text-mid); padding: 4px 0; }
+  .retailer-list a { color: var(--olive-dark); text-decoration: underline; }
+
+  /* ── WHOLESALE ── */
+  .wholesale {
+    background: var(--pink-light);
+    background-image: radial-gradient(var(--pink-mid) 2px, transparent 2px);
+    background-size: 28px 28px;
+    text-align: center; padding: 80px 40px;
+  }
+  .wholesale h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; color: var(--text-dark); }
+  .wholesale p { font-size: .84rem; color: var(--text-mid); max-width: 560px; margin: 0 auto 28px; line-height: 1.8; }
+
+  /* ── INSTAGRAM ── */
+  .instagram { background: var(--white); padding: 60px 40px; }
+  .instagram .section-title { margin-bottom: 10px; }
+  .insta-handle { text-align: center; font-size: .78rem; color: var(--gold); letter-spacing: .15em; margin-bottom: 28px; }
+  .insta-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 960px; margin: 0 auto; }
+  .insta-tile { aspect-ratio: 1/1; overflow: hidden; cursor: pointer; }
+  .insta-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s, filter .35s; filter: brightness(.95); }
+  .insta-tile:hover img { transform: scale(1.07); filter: brightness(1.05); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 50px 60px 30px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 30px;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--cream); font-weight: 700; }
+  .footer-logo span { display: block; font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-logo p { font-size: .78rem; color: rgba(245,239,224,.6); margin-top: 12px; line-height: 1.7; }
+  .footer-col h4 { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a { font-size: .78rem; color: rgba(245,239,224,.6); text-decoration: none; transition: color .2s; }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    background: var(--text-dark); border-top: 1px solid rgba(255,255,255,.1);
+    padding: 16px 60px; text-align: center;
+    font-size: .7rem; color: rgba(245,239,224,.4); letter-spacing: .1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .collections-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-band, .events-inner, .find-us-inner { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    footer { grid-template-columns: 1fr 1fr; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content h1 em { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">September Sun<span>handcrafted candles</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">The Candle Pour Bar</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Our Story</a></li>
+    <li><a href="#">Wholesale</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <span title="Search">&#128269;</span>
+    <span title="Account">&#128100;</span>
+    <span title="Cart">&#128722;</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-up">
+    <h1>Poured With Heart,<em>Made to Glow</em></h1>
+    <p>Clean ingredients · small-batch · intentional fragrance</p>
+    <a href="#" class="btn-hero">Shop Now</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>September Sun</span><span>September Sun</span><span>September Sun</span>
+    <span>September Sun</span><span>September Sun</span><span>September Sun</span>
+    <span>September Sun</span><span>September Sun</span><span>September Sun</span>
+    <span>September Sun</span><span>September Sun</span><span>September Sun</span>
+  </div>
+</div>
+
+<!-- EXPLORE COLLECTIONS -->
+<section class="collections">
+  <h2 class="section-title fade-up">Explore the Collections</h2>
+  <div class="collections-grid">
+    <div class="collection-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1599751449318-f7f78c5ea6c3?w=500&q=80" alt="The Roots Collection">
+      </div>
+      <h3>The Roots ›</h3>
+      <p>Grounded, timeless, and intentional — aromas that feel like the heart of cozy.</p>
+    </div>
+    <div class="collection-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1602928298849-325cec8771f4?w=500&q=80" alt="The Harvest Collection">
+      </div>
+      <h3>The Harvest ›</h3>
+      <p>Golden mornings and kissed air — a collection that feels like the rustic and fall.</p>
+    </div>
+    <div class="collection-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=500&q=80" alt="The Palettes Collection">
+      </div>
+      <h3>The Palettes ›</h3>
+      <p>Crisp air, growing warmth, and slow-bloomed woods — artist's color maps captured in scent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT BAND -->
+<section style="background:var(--pink-light); padding: 60px 40px;">
+  <div class="about-band fade-up">
+    <div class="about-band-img">
+      <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=600&q=80" alt="Founder">
+      <div class="bow">🎀</div>
+    </div>
+    <div class="about-band-text">
+      <h2>The Heart Behind September Sun</h2>
+      <p>What began as a small kitchen hobby turned into a thriving brand for three — where fragrances are purposefully built on creativity, care, and intentionally clean ingredients. Every candle is poured in small batches with love.</p>
+      <a href="#" class="btn-olive">Read the Full Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="best-sellers">
+  <h2 class="section-title fade-up">Shop Best Sellers</h2>
+  <p class="section-subtitle fade-up">A few of our most-loved creations — always available, always pouring with heart.</p>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1617194852293-0ab7b38bea54?w=400&q=80" alt="Sunday Brunch Candle">
+      </div>
+      <h4>Sunday Brunch</h4>
+      <div class="price">$28.00</div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1605112358987-c56bfe2f1ce8?w=400&q=80" alt="Harvest Moon Candle">
+      </div>
+      <h4>Harvest Moon</h4>
+      <div class="price">$32.00</div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1612196808214-b40b5e0f0bdf?w=400&q=80" alt="Room Spray">
+      </div>
+      <h4>Golden Hour Spray</h4>
+      <div class="price">$18.00</div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1602526211950-8a18ecc0af2c?w=400&q=80" alt="Gift Set">
+      </div>
+      <h4>Happy Home Set</h4>
+      <div class="price">$54.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL MARKETS & EVENTS -->
+<section class="events-section" style="padding:0; background:var(--cream);">
+  <div class="events-inner">
+    <div class="events-text fade-up">
+      <h2>Catch Us at Local Markets & Events</h2>
+      <p>Can't decide which candle is right for you? Come see us at one of our local farmers markets and artisan craft festivals — discover which scent makes you feel most at home. Meet the maker behind the magic.</p>
+      <a href="#" class="btn-olive">See Upcoming Events</a>
+    </div>
+    <div class="events-img">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80" alt="Market stall with candles">
+      <div class="pattern-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- POUR BAR -->
+<section class="pour-bar">
+  <div class="pour-bar-icons">
+    <span>🕯️</span>
+    <span>⭐</span>
+    <span>🤠</span>
+  </div>
+  <h2>the pour bar by</h2>
+  <h1>September Sun</h1>
+  <a href="#" class="btn-cream">Book Now</a>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <h2 class="section-title">Kind Words</h2>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="review-name">— Lauren M.</div>
+      <p class="review-text">"These candles are absolutely incredible. The scent lasts forever and the packaging is so beautiful — I keep buying them as gifts for everyone I love."</p>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="review-name">— Robin N.</div>
+      <p class="review-text">"I discovered September Sun at a local market and I've been obsessed ever since. Every fragrance feels intentional and completely unique. Nothing else compares."</p>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="review-name">— Jamie S.</div>
+      <p class="review-text">"The pour bar experience was SO fun. We brought a group of friends and made custom candles for an afternoon — best girls trip activity ever. 10/10 recommend!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES BAND -->
+<div class="values-band">
+  <div class="values-inner">
+    <span>Clean Non-Toxic Ingredients</span>
+    <span>Hand-Poured in Small Batches</span>
+    <span>Clean Non-Toxic Ingredients</span>
+    <span>Hand-Poured in Small Batches</span>
+    <span>Clean Non-Toxic Ingredients</span>
+    <span>Hand-Poured in Small Batches</span>
+    <span>Clean Non-Toxic Ingredients</span>
+    <span>Hand-Poured in Small Batches</span>
+  </div>
+</div>
+
+<!-- FIND US -->
+<section class="find-us" style="padding:0;">
+  <div class="find-us-inner">
+    <div class="find-us-img">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Candle retail shelf">
+      <div class="dot-border"></div>
+    </div>
+    <div class="find-us-text fade-up">
+      <h2>Find September Sun Near You</h2>
+      <p>Now available in select shops and boutiques that share our eye for cozy spaces, clean ingredients, and handcrafted details.</p>
+      <ul class="retailer-list">
+        <li>🌿 <a href="#">Candle & Stone Boutique</a> — Hendersonville, TN</li>
+        <li>🌿 <a href="#">Three Clothing</a> — Canton, TN</li>
+        <li>🌿 <a href="#">Botcher Farmhouse Boutique</a> — Pomona, NJ</li>
+      </ul>
+      <a href="#" class="btn-olive">See All Retailers</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHOLESALE -->
+<section class="wholesale">
+  <h2 class="fade-up">Become a Wholesale Partner</h2>
+  <p class="fade-up">We love growing the September Sun family into retail shops and boutiques that share our story and our heart. We'd love to have your store carry our collection.</p>
+  <a href="#" class="btn-olive fade-up">Shop Wholesale</a>
+</section>
+
+<!-- INSTAGRAM GRID -->
+<section class="instagram">
+  <h2 class="section-title fade-up">Follow Along</h2>
+  <div class="insta-handle fade-up">@septembersuncandles</div>
+  <div class="insta-grid">
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1595854341625-f33e596e2b45?w=300&q=80" alt="Instagram"></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1602928298849-325cec8771f4?w=300&q=80" alt="Instagram"></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1612196808214-b40b5e0f0bdf?w=300&q=80" alt="Instagram"></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=300&q=80" alt="Instagram"></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1599751449318-f7f78c5ea6c3?w=300&q=80" alt="Instagram"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">SS<span>September Sun</span></div>
+    <p style="font-size:.78rem; color:rgba(245,239,224,.55); margin-top:14px; line-height:1.8;">Poured with heart,<br>made to glow.<br><br>© 2025 September Sun<br>All rights reserved.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <ul>
+      <li><a href="#">The Roots</a></li>
+      <li><a href="#">The Harvest</a></li>
+      <li><a href="#">The Palettes</a></li>
+      <li><a href="#">Best Sellers</a></li>
+      <li><a href="#">Gift Sets</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">The Pour Bar</a></li>
+      <li><a href="#">Upcoming Events</a></li>
+      <li><a href="#">Wholesale</a></li>
+      <li><a href="#">Find a Retailer</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <ul>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Shipping Info</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 September Sun Candles · Handcrafted with love · All rights reserved.</div>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for all internal anchors
+  document.querySelectorAll('a[href="#"]').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
